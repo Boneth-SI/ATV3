@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roteiros & Viagens — Página Responsiva</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card-bg: #ffffff;
+      --accent: #0b6efd;
+      --dark: #1b1f23;
+      --muted: #556070;
+      --border: rgba(27,31,35,0.08);
+      font-size: 16px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #ffffff 60%);
+      color:var(--dark);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:1.25rem;
+    }
+
+    header{
+      text-align:center;
+      padding:1rem 0;
+    }
+
+    /* ID para o H1 () */
+    #titulo-principal{
+      background:var(--accent);
+      color:#fff;
+      padding:1rem;
+      border-radius:10px;
+      font-weight:700;
+      margin:0 auto 1rem;
+      display:inline-block;
+      text-align:center;
+    }
+
+    nav{ margin-top:0.6rem; }
+    nav a{ margin:0 0.5rem; text-decoration:none; color:var(--dark); font-weight:600; font-size:0.95rem;}
+
+    main{ display:block;}
+
+    .hero {
+      display:flex;
+      gap:1rem;
+      align-items:stretch;
+      margin-bottom:1rem;
+      flex-wrap:wrap;
+    }
+
+    /* classes para divs (cards) */
+    .card{
+      background:var(--card-bg);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:1rem;
+      box-shadow:0 6px 14px rgba(20,30,50,0.03);
+      flex:1 1 0;
+      min-width:220px;
+      text-align:left;
+    }
+
+    .card img{ width:100%; height:auto; border-radius:8px; display:block; }
+
+    /* classes para h2 e p */
+    .section-title{ font-size:1.25rem; font-weight:700; color:var(--dark); margin:0 0 .5rem;}
+    .text-body{ font-size:1rem; color:var(--muted); line-height:1.6; margin:0 0 0.5rem;}
+
+    .info-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1rem;}
+
+    /* footer */
+    footer{ text-align:center; padding:1rem 0; color:var(--muted); font-size:0.95rem; margin-top:1rem;}
+
+    /* comportamento responsivo */
+    @media (min-width: 769px){
+      .hero .card { min-width: calc((100%/3) - 0.66rem); }
+    }
+
+    @media (max-width: 768px){
+      :root{ font-size:15px; }
+      .hero { flex-direction:column; }
+      .info-grid{ grid-template-columns:1fr; }
+      nav a{ display:inline-block; margin:0 .4rem; }
+    }
+
+    /* foco principal: 390px */
+    @media (max-width:390px){
+      :root{ font-size:14px; }
+      .wrap{ padding:0.75rem; }
+      #titulo-principal{ padding:.75rem; font-size:1.05rem; }
+      .section-title{ font-size:1.05rem; }
+      .text-body{ font-size:0.95rem; }
+    }
+
+    /* ajuste para 375px */
+    @media (max-width:375px){
+      :root{ font-size:13.5px; }
+      #titulo-principal{ font-size:1rem; }
+      .section-title{ font-size:1rem; }
+      .card{ padding:.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 id="titulo-principal">Roteiros & Viagens</h1>
+      <nav aria-label="Principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- hero: imagem - texto - imagem (3 divs principais) -->
+      <section class="hero" aria-labelledby="sobre">
+        <div class="card">
+          <img src="https://picsum.photos/id/1018/800/500" alt="Praia e montanhas ao amanhecer">
+        </div>
+
+        <div class="card" id="sobre">
+          <h2 class="section-title">Explorar é Viver</h2>
+          <p class="text-body">Viajar abre portas para experiências que transformam. Seja uma trilha nas montanhas, uma caminhada por vielas históricas ou um pôr do sol em uma praia remota, cada viagem traz histórias únicas.</p>
+          <p class="text-body">Aqui você encontra sugestões de roteiros, dicas práticas e inspiração para planejar sua próxima aventura — com foco em boa leitura para celulares (375–390px) e desktops.</p>
+        </div>
+
+        <div class="card">
+          <img src="https://picsum.photos/id/1015/800/500" alt="Cidade com ruas iluminadas à noite">
+        </div>
+      </section>
+
+      <!-- nova seção com texto + imagem -->
+      <section class="card" style="margin-bottom:1rem;">
+        <h2 class="section-title">Aventuras Urbanas e Rurais</h2>
+        <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+          <div style="flex:1; min-width:220px;">
+            <p class="text-body">Das metrópoles vibrantes aos vilarejos tranquilos, combinamos sugestões que encaixam tanto em roteiros curtos quanto em longas jornadas. Transporte, hospedagem e experiências locais são pensados para que você aproveite mais e se preocupe menos.</p>
+          </div>
+          <div style="flex:1; min-width:220px;">
+            <img class="responsive-img" src="https://picsum.photos/id/1025/800/500" alt="Caminho rural entre campos">
+          </div>
+        </div>
+      </section>
+
+      <!-- cards de destaque -->
+      <section>
+        <h2 class="section-title">Destaques</h2>
+        <div class="info-grid" id="destinos">
+          <div class="card">
+            <h3 class="section-title">Trilhas</h3>
+            <p class="text-body">Roteiros de 1 a 5 dias, com dicas de equipamento e segurança.</p>
+          </div>
+          <div class="card">
+            <h3 class="section-title">Cidades</h3>
+            <p class="text-body">Guia de passeios a pé, museus e cafés locais imperdíveis.</p>
+          </div>
+          <div class="card">
+            <h3 class="section-title">Praias</h3>
+            <p class="text-body">Melhores horários, opcionais de esportes aquáticos e hospedagem confortável.</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer id="contato">
+      <p class="text-body">© 2025 Roteiros & Viagens — Projeto de demonstração. <br> Feito para funcionar bem em 375px e 390px de largura.</p>
+    </footer>
+  </div>
+</body>
+</html>
